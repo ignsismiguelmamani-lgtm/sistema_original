@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Mercados Municipales</title>
+    <link rel="stylesheet" href="estilos.css">
+    <meta name="description" content="Prototipo académico de gestión de mercados municipales">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+</head>
+<body>
+
+    <!-- PANTALLA DE INICIO DE SESION -->
+    <div id="login">
+        <div class="login-caja">
+            <h1>Acceso al Sistema</h1>
+            <h3>Gestión de Mercados Municipales</h3>
+
+            <input type="text" id="usuario"
+            placeholder="Ingrese su usuario">
+
+            <input type="password" id="contrasena"
+            placeholder="Ingrese su contraseña">
+
+            <button type="button" onclick="iniciarSesion()">
+                Ingresar
+            </button>
+            <button type="button" class="btn-cliente-libre" onclick="ingresarComoCliente()">
+                Ingresar como cliente (acceso libre)
+            </button>
+
+            <p id="mensaje"></p>
+            <p class="ayuda-acceso">
+                Administrador: admin / 12345<br>
+                Cajero: cajero / caja123<br>
+                Inspector: inspector / insp123
+            </p>
+        </div>
+    </div>
+
+    <!-- SISTEMA PRINCIPAL (ADMINISTRADOR) -->
+    <div id="sistema" style="display:none;">
+
+        <header>
+            <h1>Gestión de Mercados Municipales</h1>
+            <p>Sistema de control de comerciantes y patentes</p>
+        </header>
+
+        <nav>
+            <button onclick="mostrarInicio()">Inicio</button>
+            <button onclick="mostrarComerciantes()">Comerciantes</button>
+            <button onclick="mostrarPuestos()">Puestos</button>
+            <button onclick="mostrarPatentes()">Patentes</button>
+            <button onclick="mostrarPagos()">Pagos</button>
+            <button onclick="mostrarMapaPuestos()">Mapa de puestos</button>
+            <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </nav>
+
+        <main id="contenido">
+            <h2>Panel principal</h2>
+            <p>Bienvenido al sistema de gestión municipal.</p>
+        </main>
+
+    </div>
+
+    <!-- INTERFAZ INDEPENDIENTE DEL CAJERO -->
+    <div id="sistemaCajero" style="display:none;">
+        <header class="encabezado-cajero">
+            <h1>Panel de Caja</h1>
+            <p>Registro de pagos y consulta de comprobantes</p>
+        </header>
+
+        <nav class="nav-cajero">
+            <button onclick="mostrarCaja()">Registrar pago</button>
+            <button onclick="mostrarHistorialCajero()">Historial de pagos</button>
+            <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </nav>
+
+        <main id="contenidoCajero">
+            <h2>Bienvenido al área de caja</h2>
+            <p>Desde aquí puedes registrar pagos y consultar el historial.</p>
+        </main>
+    </div>
+
+    <!-- INTERFAZ EXCLUSIVA DEL INSPECTOR MUNICIPAL -->
+    <div id="sistemaInspector" style="display:none;">
+        <header class="encabezado-inspector">
+            <h1>Panel de Inspección Municipal</h1>
+            <p>Fiscalización de puestos y verificación autorizada de credenciales QR</p>
+        </header>
+
+        <nav class="nav-inspector">
+            <button type="button" onclick="mostrarEscanerInspector()">Escáner QR de Puesto</button>
+            <button type="button" onclick="mostrarConsultaPuestosInspector()">Lista de Puestos (Solo lectura)</button>
+            <button type="button" onclick="mostrarHistorialInspecciones()">Bitácora de Inspecciones</button>
+            <button type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+        </nav>
+
+        <main id="contenidoInspector">
+            <h2>Bienvenido, Inspector Municipal</h2>
+            <p>Utiliza el escáner autorizado para verificar los datos privados de cada puesto.</p>
+        </main>
+    </div>
+
+    <!-- INTERFAZ PUBLICA DEL CLIENTE: NO REQUIERE USUARIO NI CONTRASENA -->
+    <div id="sistemaCliente" style="display:none;">
+        <header class="encabezado-cliente">
+            <h1>Portal del Ciudadano</h1>
+            <p>Información y servicios del mercado municipal</p>
+        </header>
+
+        <nav class="nav-cliente">
+            <button type="button" onclick="mostrarInicioCliente()">Inicio</button>
+            <button type="button" onclick="mostrarPuestosCliente()">Consultar puestos</button>
+            <button type="button" onclick="mostrarSolicitudesCliente()">Enviar solicitud</button>
+            <button type="button" onclick="mostrarReporteCliente()">Reportar problema</button>
+            <button type="button" onclick="cerrarSesion()">Salir del portal</button>
+        </nav>
+
+        <main id="contenidoCliente">
+            <h2>Bienvenido al portal ciudadano</h2>
+            <p>Consulta información pública y envía solicitudes al mercado municipal.</p>
+        </main>
+    </div>
+
+    <script src="funciones.js" defer></script>
+
+</body>
+</html>

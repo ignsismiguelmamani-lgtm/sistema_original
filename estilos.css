@@ -1,0 +1,666 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef2f6;
+    color: #263445;
+}
+
+/* LOGIN */
+#login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef2f6;
+}
+
+.login-caja {
+    background: white;
+    width: 350px;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.login-caja h1 {
+    color: #123b5d;
+}
+
+.login-caja h3 {
+    color: #526779;
+    font-size: 15px;
+}
+
+.login-caja input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ccd5df;
+    border-radius: 5px;
+}
+
+.login-caja button {
+    width: 100%;
+    padding: 12px;
+    background: #123b5d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#mensaje {
+    color: red;
+    font-weight: bold;
+}
+
+/* SISTEMA PRINCIPAL */
+header {
+    background: #123b5d;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+nav {
+    background: #1c527a;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav button {
+    background: white;
+    color: #123b5d;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+main {
+    background: white;
+    margin: 30px auto;
+    padding: 30px;
+    width: 85%;
+    min-height: 350px;
+    border-radius: 10px;
+}
+
+input, select {
+    padding: 11px;
+    margin: 5px;
+    border: 1px solid #ccd5df;
+    border-radius: 5px;
+}
+
+main button {
+    background: #1c527a;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #1c527a;
+    color: white;
+}
+
+td, th {
+    padding: 12px;
+    border: 1px solid #d5dce3;
+    text-align: left;
+}
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.tarjeta {
+    background: #eaf2f8;
+    border-left: 5px solid #1c527a;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.tarjeta h1 {
+    color: #1c527a;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 90%;
+        padding: 15px;
+    }
+}
+
+/* MAPA DE PUESTOS */
+.mapa-puestos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.puesto-mapa {
+    min-height: 90px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+}
+
+.puesto-mapa small {
+    font-size: 12px;
+}
+
+.puesto-disponible {
+    background: #27965b;
+}
+
+.puesto-ocupado {
+    background: #c74343;
+}
+
+.puesto-mantenimiento {
+    background: #d99a24;
+}
+
+.puesto-mapa:hover {
+    opacity: 0.8;
+}
+
+.leyenda-mapa {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.leyenda-mapa span {
+    padding: 9px 14px;
+    border-radius: 5px;
+    color: white;
+}
+
+.leyenda-mapa .disponible {
+    background: #27965b;
+}
+
+.leyenda-mapa .ocupado {
+    background: #c74343;
+}
+
+.leyenda-mapa .mantenimiento {
+    background: #d99a24;
+}
+
+.detalle-puesto {
+    background: #eef2f6;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+/* INTERFAZ INDEPENDIENTE DEL CAJERO */
+.encabezado-cajero {
+    background: #176b58;
+}
+
+.nav-cajero {
+    background: #21836d;
+}
+
+.nav-cajero button {
+    background: #ffffff;
+    color: #145746;
+}
+
+.formulario-caja {
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 22px;
+    background: #f1f7f5;
+    border-radius: 10px;
+}
+
+.formulario-caja label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.formulario-caja input {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+}
+
+.formulario-caja button {
+    margin: 14px 0 0;
+    background: #176b58;
+    padding: 13px;
+}
+
+.nota-caja {
+    color: #526779;
+    margin-top: 18px;
+}
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+    .formulario-caja {
+        padding: 14px;
+    }
+
+    table {
+        min-width: 560px;
+    }
+}
+
+.ayuda-acceso {
+    color: #526779;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 14px;
+}
+
+/* ACCESO LIBRE E INTERFAZ DEL CLIENTE */
+.btn-cliente-libre {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: #ffffff;
+    color: #176b58;
+    border: 2px solid #176b58;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-cliente-libre:hover {
+    background: #eaf5f1;
+}
+
+.encabezado-cliente {
+    background: #68439a;
+}
+
+.nav-cliente {
+    background: #805bb0;
+}
+
+.nav-cliente button {
+    background: #ffffff;
+    color: #56377f;
+}
+
+.tarjeta-cliente {
+    border-left-color: #805bb0;
+}
+
+.tarjeta-cliente h1 {
+    color: #68439a;
+}
+
+.acciones-cliente {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.acciones-cliente button {
+    background: #68439a;
+}
+
+.avisocliente {
+    background: #f3eff9;
+    border-left: 5px solid #805bb0;
+    border-radius: 7px;
+    padding: 16px;
+    margin: 18px 0;
+    line-height: 1.6;
+}
+
+.formulario-cliente {
+    max-width: 650px;
+}
+
+.formulario-cliente select,
+.formulario-cliente textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5df;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+}
+
+.formulario-cliente button {
+    background: #68439a;
+}
+
+@media (max-width: 600px) {
+    .acciones-cliente {
+        flex-direction: column;
+    }
+    .acciones-cliente button {
+        width: 100%;
+    }
+}
+
+/* Panel del QR para la demostración de caja */
+.panel-qr-caja {
+    margin: 18px 0;
+    padding: 18px;
+    border: 1px solid #d9e3ec;
+    border-radius: 14px;
+    background: #f7fbff;
+    text-align: center;
+}
+.panel-qr-caja img {
+    display: block;
+    width: min(100%, 320px);
+    height: auto;
+    margin: 12px auto;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+.panel-qr-caja p {
+    max-width: 620px;
+    margin: 10px auto 0;
+    color: #72521b;
+    font-size: .95rem;
+}
+#cajaMetodo {
+    width: 100%;
+    padding: 11px;
+    margin: 6px 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+}
+
+/* =====================================================
+   CREDENCIAL QR DE PUESTO Y PANEL DEL INSPECTOR MUNICIPAL
+===================================================== */
+.formulario-puesto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    background: #f4f8fb;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #d5e2ee;
+    margin-bottom: 20px;
+}
+
+.formulario-puesto-grid input,
+.formulario-puesto-grid select {
+    width: 100%;
+    margin: 0;
+}
+
+.formulario-puesto-grid button {
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+    padding: 13px;
+    font-weight: bold;
+}
+
+.tarjeta-qr-credencial {
+    margin: 22px 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 2px solid #123b5d;
+    border-radius: 12px;
+    max-width: 480px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(18, 59, 93, 0.14);
+}
+
+.tarjeta-qr-credencial h3 {
+    margin-top: 0;
+    color: #123b5d;
+}
+
+.contenedor-codigo-qr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 16px auto;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #d5dce3;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+.resumen-credencial {
+    text-align: left;
+    background: #f1f6fa;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.botones-qr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.btn-qr-tabla {
+    background: #123b5d;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Estilos exclusivos del Inspector */
+.encabezado-inspector {
+    background: #8c2d19;
+    border-bottom: 5px solid #d99a24;
+}
+
+.nav-inspector {
+    background: #a63a22;
+}
+
+.nav-inspector button {
+    background: #ffffff;
+    color: #7a2412;
+    font-weight: bold;
+}
+
+.panel-escaner-box {
+    max-width: 560px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fdf8f6;
+    border: 2px solid #d99a24;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#lectorCamaraQR {
+    width: 100%;
+    max-width: 380px;
+    margin: 15px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1c242b;
+}
+
+.btn-inspector-accion {
+    background: #8c2d19 !important;
+    color: white !important;
+    font-weight: bold;
+}
+
+.btn-inspector-secundario {
+    background: #475569 !important;
+    color: white !important;
+}
+
+.caja-verificacion-alternativa {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed #cbd5e1;
+    text-align: left;
+}
+
+.caja-verificacion-alternativa label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.fila-input-inspector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fila-input-inspector input {
+    flex: 1;
+    min-width: 200px;
+    margin: 0;
+}
+
+.badge-estado {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    color: white;
+}
+
+.badge-solvente {
+    background: #27965b;
+}
+
+.badge-pendiente {
+    background: #c74343;
+}
+
+.ficha-bloque {
+    background: #f7fafc;
+    border: 1px solid #d5dce3;
+    border-left: 5px solid #8c2d19;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    text-align: left;
+}
+
+.ficha-bloque h3 {
+    margin-top: 0;
+    color: #8c2d19;
+}
+
+.ficha-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.caja-monto {
+    background: white;
+    border: 1px solid #d5dce3;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+}
+
+.caja-monto span {
+    display: block;
+    font-size: 12px;
+    color: #526779;
+}
+
+.caja-monto strong {
+    font-size: 18px;
+    color: #123b5d;
+}
+
+.caja-monto.deuda strong {
+    color: #c74343;
+}
+
+.caja-monto.pagado strong {
+    color: #27965b;
+}
+
+.aviso-seguridad-qr {
+    background: #fffbeb;
+    border: 1px solid #f59e0b;
+    color: #78350f;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .tarjeta-qr-credencial, .tarjeta-qr-credencial * {
+        visibility: visible;
+    }
+    .tarjeta-qr-credencial {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+        border: 2px solid #000;
+    }
+    .no-imprimir {
+        display: none !important;
+    }
+}
